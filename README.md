@@ -61,6 +61,35 @@ python3 creador_gifs.py
 3. Pulsa **Crear GIF…**, elige dónde guardarlo y espera a que termine. El
    archivo se guarda con extensión `.gif` (se añade automáticamente si falta).
 
+## Fotogramas de ejemplo
+
+En la carpeta [`prueba_ejemplo/`](prueba_ejemplo) hay una secuencia lista para
+probar la aplicación:
+
+| Archivo | Descripción |
+|---|---|
+| `frame-00.png` … `frame-11.png` | 12 fotogramas PNG RGBA de 160×120 con transparencia, numerados en orden. |
+| `mi_gif.gif` | GIF de ejemplo generado con la aplicación a partir de esos fotogramas (160×120, 12 fotogramas, 150 ms por fotograma, bucle infinito). |
+
+Los fotogramas provienen de los archivos de prueba de **Canbari**:
+<https://canbari.com/format-test-files/source-png-frames.zip> (página:
+<https://canbari.com/format-test-files>), publicados bajo licencia
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), por
+lo que se pueden copiar y redistribuir libremente.
+
+Cómo probarla:
+
+1. Ejecuta `python3 creador_gifs.py`.
+2. Arrastra la carpeta `prueba_ejemplo` a la lista, o pulsa **Añadir imágenes…**
+   y selecciona los archivos `frame-*.png`.
+3. Marca **Fondo transparente** si quieres conservar el canal alfa, ajusta la
+   duración o el tamaño y pulsa **Crear GIF…**.
+
+> Si arrastras la carpeta completa, la aplicación también añadirá `mi_gif.gif`
+> como un fotograma más (es un GIF válido). Para usar solo los 12 fotogramas,
+> añádelos con **Añadir imágenes…** o quita `mi_gif.gif` de la lista con
+> **Quitar**.
+
 ## Ajustes: detalle
 
 | Ajuste | Comportamiento |
@@ -109,6 +138,7 @@ creador_gifs/
 ├── creador_gifs.py                      # Lanzador: python3 creador_gifs.py
 ├── requirements.txt
 ├── README.md
+├── prueba_ejemplo/                      # 12 fotogramas PNG de ejemplo + mi_gif.gif
 ├── gif_creator/
 │   ├── __init__.py                      # Fachada pública: create_gif, GifOptions...
 │   ├── app.py                           # Composición: Qt + caso de uso + ventana
